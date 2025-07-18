@@ -1,0 +1,41 @@
+import { createBrowserRouter } from "react-router";
+import AuthLayout from "../layouts/AuthLayout";
+import MainLayout from "../layouts/MainLayout";
+import Home from "../pages/Home/Home";
+import Login from "../features/auth/Login";
+import Register from "../features/auth/Register";
+
+export const router = createBrowserRouter([
+    {
+        path: "/",
+        Component: MainLayout,
+        children: [
+            {
+                path: '/',
+                index: true,
+                Component: Home
+            },
+
+        ]
+    },
+    // Auth Layout section
+    {
+        path: '/auth',
+        Component: AuthLayout,
+        children: [
+            {
+                path: '/auth/login',
+                Component: Login
+            },
+            {
+                path: '/auth/register',
+                Component: Register
+            }
+        ]
+    },
+    // 404 page section  
+    {
+        path: '*',
+        element: <div>not found 404</div>
+    }
+]);
