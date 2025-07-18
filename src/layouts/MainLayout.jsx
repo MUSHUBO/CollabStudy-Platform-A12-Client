@@ -1,7 +1,7 @@
 import React from 'react';
-import Navbar from '../components/Header/Navbar';
+import Navbar from '../pages/shared/Header/Navbar';
 import { Outlet } from 'react-router';
-import Footer from '../components/Footer/Footer';
+import Footer from '../pages/shared/Footer/Footer';
 
 const MainLayout = () => {
     return (

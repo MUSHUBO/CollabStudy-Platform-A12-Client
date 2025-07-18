@@ -6,6 +6,8 @@ import { router } from './routes/router.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <div className='font-roboto'>
+      <RouterProvider router={router} />
+    </div>
   </StrictMode>,
 )
