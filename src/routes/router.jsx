@@ -15,6 +15,14 @@ export const router = createBrowserRouter([
                 index: true,
                 Component: Home
             },
+            {
+                path: '/tutors',
+                element: <div>tutors page</div>
+            },
+            {
+                path: '/study-sessions',
+                element: <div>study sessions page</div>
+            },
 
         ]
     },
