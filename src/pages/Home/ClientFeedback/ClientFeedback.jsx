@@ -4,7 +4,7 @@ import Marquee from 'react-fast-marquee';
 const feedbackData = [
   {
     name: 'Sheikh Shubo',
-    role: 'Senior Software Engineer',
+    role: 'Software Engineer',
     photo: 'https://i.ibb.co/p64MZ9qK/Picsart-25-04-29-20-47-54-710.jpg',
     comment: 'CollabStudy helped me find the perfect tutor within minutes. The interface is simple and really effective!',
   },
@@ -38,7 +38,7 @@ const ClientFeedback = () => {
   return (
     <div className="py-16 my-10">
       <div className="text-center mb-10 px-4">
-        <h2 className="text-3xl font-bold text-gray-800">What Our Students Say</h2>
+        <h2 className="text-3xl font-bold text-blue-500">What Our Students Say</h2>
         <p className="text-gray-500 mt-2 max-w-xl mx-auto">
           Real experiences from CollabStudy users — discover how we’re making a difference.
         </p>
