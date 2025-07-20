@@ -3,7 +3,7 @@ import servicesData from './servicesData';
 
 const OurServices = () => {
     return (
-        <div className="bg-[#F3F4F6] my-10 py-16 px-4 md:px-10 rounded-t-[50px]">
+        <div className="bg-[#F3F4F6] my-10 py-16 px-4 md:px-10 rounded-[50px]">
             <div className="max-w-6xl mx-auto text-center">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-800">Our Services</h2>
                 <p className="text-sm md:text-base text-gray-600 mb-10 max-w-3xl mx-auto">

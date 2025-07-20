@@ -1,6 +1,7 @@
 import React from 'react';
 import Banner from '../Banner/Banner';
 import OurServices from '../OurServices/OurServices';
+import ClientFeedback from '../ClientFeedback/ClientFeedback';
 
 const Home = () => {
     return (
@@ -11,11 +12,11 @@ const Home = () => {
             <section className='Available study session section'>
 
             </section>
-            <section className='section1'>
+            <section className='Service section'>
                 <OurServices></OurServices>
             </section>
-            <section className='section2'>
-
+            <section className='section'>
+                <ClientFeedback></ClientFeedback>
             </section>
         </div>
     );
