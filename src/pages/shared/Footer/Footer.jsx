@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import CollabStudyLogo from '../CollabStudy/CollabStudyLogo';
+import CollabStudyLogo from '../CollabStudyLogo/CollabStudyLogo';
 
 const Footer = () => {
     return (

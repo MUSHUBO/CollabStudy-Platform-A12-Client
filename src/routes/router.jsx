@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home/Home/Home";
 import Login from "../features/auth/Login";
 import Register from "../features/auth/Register";
+import NotFound from "../pages/Error/NotFound";
 
 export const router = createBrowserRouter([
     {
@@ -44,6 +45,6 @@ export const router = createBrowserRouter([
     // 404 page section  
     {
         path: '*',
-        element: <div>not found 404</div>
+        Component: NotFound
     }
 ]);

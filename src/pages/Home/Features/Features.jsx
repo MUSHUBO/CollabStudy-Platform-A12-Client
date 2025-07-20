@@ -32,11 +32,11 @@ const features = [
 
 const Features = () => {
   useEffect(() => {
-    AOS.init({ duration: 1000 });
+    AOS.init({ duration: 1000, delay: 500 });
   }, []);
 
   return (
-    <section className="py-16 px-5 sm:px-10">
+    <section className="py-20 px-5 sm:px-10 border-t border-b border-dashed">
       <div className="text-center mb-14">
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-800">
           Platform <span className="text-primary">Features</span>

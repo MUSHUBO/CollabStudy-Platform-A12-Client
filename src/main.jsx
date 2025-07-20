@@ -6,7 +6,7 @@ import { router } from './routes/router.jsx'
 import 'aos/dist/aos.css';
 import Aos from 'aos'
 
-Aos.init()
+Aos.init();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

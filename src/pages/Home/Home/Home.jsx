@@ -16,10 +16,12 @@ const Home = () => {
             <section className='Service section'>
                 <OurServices></OurServices>
             </section>
-            <section>
+            {/* <div className="divider divider-primary"></div> */}
+            <section className='Features section'>
                 <Features></Features>
             </section>
-            <section className='section'>
+            {/* <div className="divider divider-primary"></div> */}
+            <section className='Feedback section'>
                 <ClientFeedback> </ClientFeedback>
             </section>
         </div>

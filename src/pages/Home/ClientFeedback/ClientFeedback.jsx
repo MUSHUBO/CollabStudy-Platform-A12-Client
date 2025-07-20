@@ -36,7 +36,7 @@ const feedbackData = [
 
 const ClientFeedback = () => {
   return (
-    <div className="py-16 my-10">
+    <div className="py-16 my-10 mb-20">
       <div className="text-center mb-10 px-4">
         <h2 className="text-3xl font-bold text-blue-500">What Our Students Say</h2>
         <p className="text-gray-500 mt-2 max-w-xl mx-auto">

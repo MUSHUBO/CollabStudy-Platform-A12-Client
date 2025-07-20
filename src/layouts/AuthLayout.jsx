@@ -6,15 +6,15 @@ import Footer from '../pages/shared/Footer/Footer';
 const AuthLayout = () => {
     return (
         <div>
-            <header>
+            {/* <header>
                 <Navbar></Navbar>
-            </header>
+            </header> */}
             <main>
                 <Outlet></Outlet>
             </main>
-            <footer>
+            {/* <footer>
                 <Footer></Footer>
-            </footer>
+            </footer> */}
         </div>
     );
 };

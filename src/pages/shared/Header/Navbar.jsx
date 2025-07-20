@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router';
 import "./navLinks.css"
 import { Link } from 'react-router';
-import CollabStudyLogo from '../CollabStudy/CollabStudyLogo';
+import CollabStudyLogo from '../CollabStudyLogo/CollabStudyLogo';
 
 const Navbar = () => {
 
