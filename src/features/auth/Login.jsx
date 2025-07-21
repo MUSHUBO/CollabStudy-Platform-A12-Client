@@ -1,62 +1,102 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
+import { FaEnvelope, FaLock } from 'react-icons/fa';
+import { FcGoogle } from 'react-icons/fc';
 import { Link } from 'react-router';
-import { FaGoogle } from 'react-icons/fa';
 
 const Login = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm();
+    const {
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm();
 
-    const onSubmit = data => {
-        console.log(data);
+    const onSubmit = (data) => {
+        console.log('Login Data:', data);
         // Handle login logic here
     };
 
+    const handleGoogleLogin = () => {
+        console.log('Google login clicked');
+        // Handle Google login logic here
+    };
+
     return (
-        <div className="w-full bg-white p-8 rounded-xl shadow-xl">
-            <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">Login to CollabStudy</h2>
+        <div className="min-h-screen flex items-center justify-center px-4">
+            <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+                <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">Login to Your Account</h2>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                    {/* Email */}
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            <FaEnvelope className="inline mr-2" /> Email
+                        </label>
+                        <input
+                            {...register('email', {
+                                required: 'Email is required',
+                                pattern: {
+                                    value: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/,
+                                    message: 'Enter a valid email',
+                                },
+                            })}
+                            type="email"
+                            placeholder="Enter your email"
+                            className="input input-bordered w-full"
+                        />
+                        {errors.email && (
+                            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+                        )}
+                    </div>
+
+                    {/* Password */}
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            <FaLock className="inline mr-2" /> Password
+                        </label>
+                        <input
+                            {...register('password', {
+                                required: 'Password is required',
+                                minLength: {
+                                    value: 6,
+                                    message: 'Password must be at least 6 characters',
+                                },
+                            })}
+                            type="password"
+                            placeholder="Enter your password"
+                            className="input input-bordered w-full"
+                        />
+                        {errors.password && (
+                            <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+                        )}
+                    </div>
+
+                    <button type="submit" className="btn btn-primary w-full">
+                        Login
+                    </button>
+                </form>
+
+                {/* Divider */}
+                <div className="divider my-4">or</div>
+
+                {/* Google Login */}
                 <div>
-                    <label className="block mb-1 text-gray-600">Email</label>
-                    <input
-                        type="email"
-                        {...register("email", { required: "Email is required" })}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-400"
-                        placeholder="Enter your email"
-                    />
-                    {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
+                    <button
+                        className="btn btn-outline w-full flex items-center justify-center gap-2"
+                        onClick={handleGoogleLogin}
+                    >
+                        <FcGoogle size={20} />
+                        Login with Google
+                    </button>
                 </div>
 
-                <div>
-                    <label className="block mb-1 text-gray-600">Password</label>
-                    <input
-                        type="password"
-                        {...register("password", { required: "Password is required" })}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-400"
-                        placeholder="Enter your password"
-                    />
-                    {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
-                </div>
-
-                <button
-                    type="submit"
-                    className="w-full bg-primary text-white py-2 rounded-md hover:bg-primary/90 transition-all duration-300"
-                >
-                    Login
-                </button>
-            </form>
-
-            <div className="text-center mt-4">
-                <p className="text-sm text-gray-600">
+                {/* Don’t have an account? */}
+                <p className="text-center mt-4 text-sm text-gray-600">
                     Don’t have an account?{' '}
-                    <Link to="/register" className="text-primary hover:underline">Sign up</Link>
+                    <Link to="/auth/register" className="text-blue-600 font-semibold hover:underline">
+                        Register
+                    </Link>
                 </p>
-            </div>
-
-            <div className="flex items-center justify-center mt-4">
-                <button className="flex items-center gap-2 border border-gray-300 rounded-md px-4 py-2 w-full justify-center hover:shadow">
-                    <FaGoogle className="text-red-500" /> Continue with Google
-                </button>
             </div>
         </div>
     );
