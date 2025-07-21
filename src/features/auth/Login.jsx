@@ -1,8 +1,8 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
 
 const Login = () => {
     const {
@@ -13,12 +13,12 @@ const Login = () => {
 
     const onSubmit = (data) => {
         console.log('Login Data:', data);
-        // Handle login logic here
+        // Login logic here
     };
 
     const handleGoogleLogin = () => {
         console.log('Google login clicked');
-        // Handle Google login logic here
+        // Google login logic here
     };
 
     return (
@@ -44,9 +44,7 @@ const Login = () => {
                             placeholder="Enter your email"
                             className="input input-bordered w-full"
                         />
-                        {errors.email && (
-                            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-                        )}
+                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
                     </div>
 
                     {/* Password */}
@@ -69,8 +67,19 @@ const Login = () => {
                         {errors.password && (
                             <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
                         )}
+
+                        {/* Forgot Password */}
+                        <div className="text-right mt-1">
+                            <Link
+                                to="/auth/forgot-password"
+                                className="text-sm text-blue-600 hover:underline font-medium"
+                            >
+                                Forgot Password?
+                            </Link>
+                        </div>
                     </div>
 
+                    {/* Submit Button */}
                     <button type="submit" className="btn btn-primary w-full">
                         Login
                     </button>
@@ -90,7 +99,7 @@ const Login = () => {
                     </button>
                 </div>
 
-                {/* Don’t have an account? */}
+                {/* Don't have an account? */}
                 <p className="text-center mt-4 text-sm text-gray-600">
                     Don’t have an account?{' '}
                     <Link to="/auth/register" className="text-blue-600 font-semibold hover:underline">
