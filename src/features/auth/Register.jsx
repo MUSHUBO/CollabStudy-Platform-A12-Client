@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { FaUser, FaEnvelope, FaLock, FaImage, FaUserGraduate } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import useAuth from '../../hooks/useAuth';
+import SocialLogin from './SocialLogin';
 
 const Register = () => {
     const { createUser } = useAuth();
@@ -26,11 +27,6 @@ const Register = () => {
             })
 
         // Handle register logic here
-    };
-
-    const handleGoogleLogin = () => {
-        console.log('Google login clicked');
-        // Handle Google login logic here
     };
 
     return (
@@ -136,15 +132,7 @@ const Register = () => {
                 <div className="divider my-4">or</div>
 
                 {/* Google Login */}
-                <div>
-                    <button
-                        className="btn btn-outline w-full flex items-center justify-center gap-2"
-                        onClick={handleGoogleLogin}
-                    >
-                        <FcGoogle size={20} />
-                        Register with Google
-                    </button>
-                </div>
+                <SocialLogin></SocialLogin>
 
                 {/* Already have an account? */}
                 <p className="text-center mt-4 text-sm text-gray-600">

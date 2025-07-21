@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
+import SocialLogin from './SocialLogin';
 
 const Login = () => {
     const {
@@ -14,11 +15,6 @@ const Login = () => {
     const onSubmit = (data) => {
         console.log('Login Data:', data);
         // Login logic here
-    };
-
-    const handleGoogleLogin = () => {
-        console.log('Google login clicked');
-        // Google login logic here
     };
 
     return (
@@ -89,15 +85,7 @@ const Login = () => {
                 <div className="divider my-4">or</div>
 
                 {/* Google Login */}
-                <div>
-                    <button
-                        className="btn btn-outline w-full flex items-center justify-center gap-2"
-                        onClick={handleGoogleLogin}
-                    >
-                        <FcGoogle size={20} />
-                        Login with Google
-                    </button>
-                </div>
+                <SocialLogin></SocialLogin>
 
                 {/* Don't have an account? */}
                 <p className="text-center mt-4 text-sm text-gray-600">
