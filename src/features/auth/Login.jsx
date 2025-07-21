@@ -1,20 +1,42 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
-import { FcGoogle } from 'react-icons/fc';
 import SocialLogin from './SocialLogin';
+import useAuth from '../../hooks/useAuth';
+import Swal from 'sweetalert2';
 
 const Login = () => {
+    const { signIn } = useAuth();
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm();
+    const navigate = useNavigate();
 
     const onSubmit = (data) => {
-        console.log('Login Data:', data);
-        // Login logic here
+        signIn(data.email, data.password)
+            .then(res => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Login Successful!',
+                    text: `Welcome back, ${res.user.displayName || 'User'} 🎉`,
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                setTimeout(() => {
+                    navigate('/');
+                }, 1500);
+            })
+            .catch(error => {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed',
+                    text: error.message,
+                });
+                console.error(error);
+            });
     };
 
     return (

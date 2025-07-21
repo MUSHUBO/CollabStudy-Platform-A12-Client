@@ -32,7 +32,7 @@ const features = [
 
 const Features = () => {
   useEffect(() => {
-    AOS.init({ duration: 1000, delay: 300 });
+    AOS.init({ duration: 1000, delay: 100 });
   }, []);
 
   return (

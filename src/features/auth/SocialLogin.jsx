@@ -1,16 +1,34 @@
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import useAuth from '../../hooks/useAuth';
+import { useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const SocialLogin = () => {
-    const {signInWithGoogle} = useAuth();
+    const { signInWithGoogle } = useAuth();
+    const navigate = useNavigate();
+
 
     const handleGoogleSignIn = () => {
         signInWithGoogle()
             .then(result => {
-                console.log(result);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Login Successful!',
+                    text: `Welcome back, ${result.user.displayName || 'User'} 🎉`,
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                setTimeout(() => {
+                    navigate('/');
+                }, 1500);
             })
             .catch(error => {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed',
+                    text: error.message,
+                });
                 console.error(error);
             });
     };

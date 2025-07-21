@@ -1,13 +1,16 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { FaUser, FaEnvelope, FaLock, FaImage, FaUserGraduate } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import useAuth from '../../hooks/useAuth';
 import SocialLogin from './SocialLogin';
+import { updateProfile } from 'firebase/auth';
+import Swal from 'sweetalert2';
 
 const Register = () => {
     const { createUser } = useAuth();
+    const navigate = useNavigate();
 
     const {
         register,
@@ -16,17 +19,33 @@ const Register = () => {
     } = useForm();
 
     const onSubmit = (data) => {
-        console.log('Register Data:', data);
-        // console.log(createUser);
         createUser(data.email, data.password)
-            .then(res => {
-                console.log(res.user);
+            .then((res) => {
+                const user = res.user;
+
+                return updateProfile(user, {
+                    displayName: data.name,
+                    photoURL: data.photo || 'https://i.ibb.co/2d0b4cJ/default-avatar.png',
+                });
+            })
+            .then(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Registration Successful!',
+                    text: 'Welcome to CollabStudy 🎉',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                navigate('/');
             })
             .catch(error => {
                 console.error(error);
-            })
-
-        // Handle register logic here
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: error.message,
+                });
+            });
     };
 
     return (

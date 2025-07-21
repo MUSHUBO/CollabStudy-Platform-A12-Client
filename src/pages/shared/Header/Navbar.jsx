@@ -1,9 +1,10 @@
 import React from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, Link } from 'react-router';
 import "./navLinks.css"
-import { Link } from 'react-router';
 import CollabStudyLogo from '../CollabStudyLogo/CollabStudyLogo';
 import useAuth from '../../../hooks/useAuth';
+import { FaUserCircle } from 'react-icons/fa';
+import avatar from '../../../assets/avatar/profile-avatar.png'
 
 const Navbar = () => {
     const { user, logOut } = useAuth();
@@ -50,7 +51,13 @@ const Navbar = () => {
 
             <div className="navbar-end gap-3">
                 {!user ? (
-                    <Link to="/auth/login" className="btn btn-primary btn-sm">Login</Link>
+                    <div className="flex gap-4">
+                        <div className="w-8 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                            <img src={avatar} alt="Profile" />
+                        </div>
+                        <Link to="/auth/login" className="btn btn-primary btn-sm">Login</Link>
+                        <Link to="/auth/register" className="btn btn-outline btn-sm">Register</Link>
+                    </div>
                 ) : (
                     <div className="flex items-center gap-3">
                         {/* Profile Dropdown for Small Devices */}
