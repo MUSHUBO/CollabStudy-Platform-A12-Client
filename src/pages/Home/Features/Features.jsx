@@ -32,11 +32,11 @@ const features = [
 
 const Features = () => {
   useEffect(() => {
-    AOS.init({ duration: 1000, delay: 500 });
+    AOS.init({ duration: 1000, delay: 300 });
   }, []);
 
   return (
-    <section className="py-20 px-5 sm:px-10 border-t border-b border-dashed">
+    <section className="py-20 px-5 sm:px-10 border-t border-b border-dashed overflow-x-hidden">
       <div className="text-center mb-14">
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-800">
           Platform <span className="text-primary">Features</span>
@@ -46,14 +46,15 @@ const Features = () => {
         </p>
       </div>
 
-      <div className="flex flex-col gap-12 items-center">
+      <div className="flex flex-col gap-12 items-center max-w-6xl mx-auto w-full">
         {features.map((feature, index) => (
           <div
             key={index}
             data-aos={feature.animation}
             className={`
-              flex items-center bg-white shadow-md hover:shadow-xl transition duration-300 border-l-[5px] border-primary p-6 rounded-2xl w-full max-w-3xl
-              ${feature.align === 'right' ? 'self-end' : 'self-start'}
+              flex flex-col sm:flex-row items-start sm:items-center bg-white 
+              shadow-md hover:shadow-xl transition duration-300 border-l-[5px] border-primary p-6 rounded-2xl w-full max-w-3xl
+              ${feature.align === 'right' ? 'ml-auto' : 'mr-auto'}
             `}
           >
             <div className="w-16 h-16 bg-primary/10 flex items-center justify-center rounded-full mr-5 flex-shrink-0">
