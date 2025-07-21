@@ -3,8 +3,11 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { FaUser, FaEnvelope, FaLock, FaImage, FaUserGraduate } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
+import useAuth from '../../hooks/useAuth';
 
 const Register = () => {
+    const { createUser } = useAuth();
+
     const {
         register,
         handleSubmit,
@@ -13,6 +16,15 @@ const Register = () => {
 
     const onSubmit = (data) => {
         console.log('Register Data:', data);
+        // console.log(createUser);
+        createUser(data.email, data.password)
+            .then(res => {
+                console.log(res.user);
+            })
+            .catch(error => {
+                console.error(error);
+            })
+
         // Handle register logic here
     };
 
