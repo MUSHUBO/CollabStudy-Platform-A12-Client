@@ -5,4 +5,4 @@
 
 
 ## 🌐 Live URl:
-[Visit Event Discovery Platform]()
+[Visit Event Discovery Platform](https://collabstudy-platform-a12.web.app/)

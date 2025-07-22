@@ -5,6 +5,8 @@ import Home from "../pages/Home/Home/Home";
 import Login from "../features/auth/Login";
 import Register from "../features/auth/Register";
 import NotFound from "../pages/Error/NotFound";
+import PrivateRoute from "../provider/PrivateRoute";
+import CreateSession from "../features/sessions/CreateSession";
 
 export const router = createBrowserRouter([
     {
@@ -24,7 +26,12 @@ export const router = createBrowserRouter([
                 path: '/study-sessions',
                 element: <div>study sessions page</div>
             },
-
+            {
+                path: '/create-session',
+                element: <PrivateRoute>
+                    <CreateSession></CreateSession>
+                </PrivateRoute>
+            },
         ]
     },
     // Auth Layout section
