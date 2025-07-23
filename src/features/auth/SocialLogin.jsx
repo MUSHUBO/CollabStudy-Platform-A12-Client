@@ -1,13 +1,15 @@
 import React from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import useAuth from '../../hooks/useAuth';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
 
 const SocialLogin = () => {
     const { signInWithGoogle } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
 
+    const from = location.state || '/';
 
     const handleGoogleSignIn = () => {
         signInWithGoogle()
@@ -20,7 +22,7 @@ const SocialLogin = () => {
                     timer: 1500
                 });
                 setTimeout(() => {
-                    navigate('/');
+                    navigate(from);
                 }, 1500);
             })
             .catch(error => {

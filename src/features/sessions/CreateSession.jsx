@@ -3,27 +3,53 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import { CalendarDays, Clock, BadgeCheck } from 'lucide-react';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const CreateSession = () => {
     const { user } = useAuth();
+    const axiosSecure = useAxiosSecure();
 
     const {
         register,
         handleSubmit,
-        reset,
+        // reset,
         formState: { errors },
     } = useForm();
 
     const onSubmit = (data) => {
-        console.log('Session Data:', data);
+        // console.log('Session Data:', data);
 
-        Swal.fire({
-            icon: 'success',
-            title: 'Session Created!',
-            text: 'Your study session has been submitted for approval.',
-        });
+        const sessionData = {
+            ...data,
+            tutorName: user?.displayName,
+            tutorEmail: user?.email,
+            regFee: parseFloat(data.regFee) || 0,
+            status: 'pending',
+        };
+        console.log(sessionData);
 
-        reset();
+        axiosSecure.post('/sessions', sessionData)
+            .then(res => {
+                console.log(res.data);
+
+                if (res.data.insertedId) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Session Created!',
+                        text: 'Your study session has been submitted successfully!',
+                    });
+                    // reset();
+                };
+            })
+            .catch(err => {
+                console.error(err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Something went wrong! Please try again.',
+                });
+            })
+
     };
 
     return (

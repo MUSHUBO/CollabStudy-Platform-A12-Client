@@ -1,6 +1,6 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
 import SocialLogin from './SocialLogin';
 import useAuth from '../../hooks/useAuth';
@@ -14,6 +14,9 @@ const Login = () => {
         formState: { errors },
     } = useForm();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = location.state || '/';
 
     const onSubmit = (data) => {
         signIn(data.email, data.password)
@@ -26,7 +29,7 @@ const Login = () => {
                     timer: 1500
                 });
                 setTimeout(() => {
-                    navigate('/');
+                    navigate(from);
                 }, 1500);
             })
             .catch(error => {
