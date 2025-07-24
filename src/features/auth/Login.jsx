@@ -24,7 +24,7 @@ const Login = () => {
                 Swal.fire({
                     icon: 'success',
                     title: 'Login Successful!',
-                    text: `Welcome back, ${res.user.displayName || 'User'} 🎉`,
+                    text: `Welcome back, ${res.user.displayName || 'User'}`,
                     showConfirmButton: false,
                     timer: 1500
                 });

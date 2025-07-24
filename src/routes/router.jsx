@@ -7,8 +7,11 @@ import Register from "../features/auth/Register";
 import NotFound from "../pages/Error/NotFound";
 import PrivateRoute from "../provider/PrivateRoute";
 import CreateSession from "../features/sessions/CreateSession";
+import DashboardLayout from "../layouts/DashboardLayout";
+import BookedSessions from "../features/dashboard/Student/BookedSessions";
 
 export const router = createBrowserRouter([
+    // Main Layout Section:
     {
         path: "/",
         Component: MainLayout,
@@ -28,13 +31,14 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/create-session',
-                element: <PrivateRoute>
-                    <CreateSession></CreateSession>
-                </PrivateRoute>
+                element:
+                    <PrivateRoute>
+                        <CreateSession />
+                    </PrivateRoute>
             },
         ]
     },
-    // Auth Layout section
+    // Auth Layout Section:
     {
         path: '/auth',
         Component: AuthLayout,
@@ -43,13 +47,39 @@ export const router = createBrowserRouter([
                 path: '/auth/login',
                 Component: Login
             },
-            {
+            {                 
                 path: '/auth/register',
                 Component: Register
             }
         ]
     },
-    // 404 page section  
+    // Dashboard Layout Section:
+    {
+        path: '/dashboard',
+        element:
+            <PrivateRoute>
+                <DashboardLayout />
+            </PrivateRoute>,
+        children: [
+            {
+                path: '/dashboard/booked-sessions',
+                Component: BookedSessions
+            },
+            {
+                path: '/dashboard/create-note',
+                element: <div>create note is here</div>
+            },
+            {
+                path: '/dashboard/manage-notes',
+                element: <div>manage notes is here</div>
+            },
+            {
+                path: '/dashboard/study-materials',
+                element: <div>study materials is here</div>
+            },
+        ]
+    },
+    // 404 Page Section  
     {
         path: '*',
         Component: NotFound

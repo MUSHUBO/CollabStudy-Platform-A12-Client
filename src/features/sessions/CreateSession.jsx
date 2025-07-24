@@ -26,7 +26,7 @@ const CreateSession = () => {
             regFee: parseFloat(data.regFee) || 0,
             status: 'pending',
         };
-        console.log(sessionData);
+        // console.log(sessionData);
 
         axiosSecure.post('/sessions', sessionData)
             .then(res => {

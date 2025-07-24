@@ -2,7 +2,7 @@ import React from 'react';
 import Banner from '../Banner/Banner';
 import OurServices from '../OurServices/OurServices';
 import ClientFeedback from '../ClientFeedback/ClientFeedback';
-import Features from '../Features/Features';
+import PlatformFeatures from '../PlatformFeatures/PlatformFeatures';
 
 const Home = () => {
     return (
@@ -18,7 +18,7 @@ const Home = () => {
             </section>
             {/* <div className="divider divider-primary"></div> */}
             <section className='Features section'>
-                <Features></Features>
+                <PlatformFeatures></PlatformFeatures>
             </section>
             {/* <div className="divider divider-primary"></div> */}
             <section className='Feedback section'>

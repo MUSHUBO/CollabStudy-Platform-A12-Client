@@ -30,7 +30,7 @@ const features = [
   },
 ];
 
-const Features = () => {
+const PlatformFeatures = () => {
   useEffect(() => {
     AOS.init({ duration: 1000, delay: 100 });
   }, []);
@@ -71,4 +71,4 @@ const Features = () => {
   );
 };
 
-export default Features;
+export default PlatformFeatures;
