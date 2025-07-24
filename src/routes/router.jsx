@@ -9,6 +9,7 @@ import PrivateRoute from "../provider/PrivateRoute";
 import CreateSession from "../features/sessions/CreateSession";
 import DashboardLayout from "../layouts/DashboardLayout";
 import BookedSessions from "../features/dashboard/Student/BookedSessions";
+import StudySessions from "../features/sessions/StudySessions";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -27,7 +28,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/study-sessions',
-                element: <div>study sessions page</div>
+                Component: StudySessions
             },
             {
                 path: '/create-session',
