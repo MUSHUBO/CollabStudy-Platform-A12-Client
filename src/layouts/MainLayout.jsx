@@ -6,7 +6,7 @@ import Footer from '../pages/shared/Footer/Footer';
 const MainLayout = () => {
     return (
         <div>
-            <header className='border-b-2 border-base-300'>
+            <header>
                 <Navbar></Navbar>
             </header>
             <main className='w-11/12 mx-auto'>

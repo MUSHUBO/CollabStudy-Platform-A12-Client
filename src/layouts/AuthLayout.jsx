@@ -8,7 +8,7 @@ import animation from '../assets/Animations/form-animation.json'
 const AuthLayout = () => {
     return (
         <div className="flex flex-col bg-[#f0f8ff]">
-            <header className='border-b-2 border-base-300'>
+            <header>
                 <Navbar />
             </header>
 

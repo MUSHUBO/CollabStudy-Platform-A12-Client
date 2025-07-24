@@ -3,6 +3,7 @@ import Banner from '../Banner/Banner';
 import OurServices from '../OurServices/OurServices';
 import ClientFeedback from '../ClientFeedback/ClientFeedback';
 import PlatformFeatures from '../PlatformFeatures/PlatformFeatures';
+import AvailableSessions from '../AvailableSessions/AvailableSessions';
 
 const Home = () => {
     return (
@@ -10,8 +11,8 @@ const Home = () => {
             <section className='Banner section'>
                 <Banner></Banner>
             </section>
-            <section className='Available study session section'>
-
+            <section className='Available session section'>
+                <AvailableSessions></AvailableSessions>
             </section>
             <section className='Service section'>
                 <OurServices></OurServices>

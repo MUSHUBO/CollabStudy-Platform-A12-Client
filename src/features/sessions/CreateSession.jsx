@@ -25,6 +25,10 @@ const CreateSession = () => {
             tutorEmail: user?.email,
             regFee: parseFloat(data.regFee) || 0,
             status: 'pending',
+            registrationStart: new Date(data.regStart).toISOString(),
+            registrationEnd: new Date(data.regEnd).toISOString(),
+            classStart: new Date(data.classStart).toISOString(),
+            classEnd: new Date(data.classEnd).toISOString(),
         };
         // console.log(sessionData);
 
@@ -91,7 +95,7 @@ const CreateSession = () => {
                         <label className="label font-semibold">Session Title</label>
                         <input
                             type="text"
-                            placeholder="e.g. Web Development Bootcamp"
+                            placeholder="Enter title"
                             {...register('title', { required: true })}
                             className="input input-bordered w-full"
                         />
@@ -103,7 +107,7 @@ const CreateSession = () => {
                         <label className="label font-semibold">Session Duration</label>
                         <input
                             type="text"
-                            placeholder="e.g. 4 Weeks"
+                            placeholder="Duration (in months)"
                             {...register('duration', { required: true })}
                             className="input input-bordered w-full"
                         />
