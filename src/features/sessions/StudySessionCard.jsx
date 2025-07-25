@@ -3,10 +3,8 @@ import { CalendarDays, Clock, Info } from 'lucide-react';
 import { Link } from 'react-router';
 
 const StudySessionCard = ({ session }) => {
-    const {
-        _id, title, description, registrationStart,
-        registrationEnd, duration, classStart,
-        classEnd, regFee
+    const { _id, title, description, registrationStart,
+        registrationEnd, duration, classStart, classEnd, regFee
     } = session;
 
     const now = new Date();
@@ -31,7 +29,7 @@ const StudySessionCard = ({ session }) => {
                 <p className="font-medium text-gray-700">Fee: ${regFee || 0}</p>
             </div>
 
-            <Link to={`/sessions/${_id}`} className="inline-flex items-center px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition">
+            <Link to={`/session/${_id}`} className="inline-flex items-center px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary/90 transition">
                 <Info size={16} className="mr-2" />
                 Read More
             </Link>

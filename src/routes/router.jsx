@@ -32,7 +32,7 @@ export const router = createBrowserRouter([
                 Component: StudySessions
             },
             {
-                path: '/sessions/:id',
+                path: '/session/:id',
                 Component: SessionDetails
             },
             {

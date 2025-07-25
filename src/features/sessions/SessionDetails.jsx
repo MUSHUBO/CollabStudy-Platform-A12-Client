@@ -1,23 +1,34 @@
 import { useParams } from 'react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
-import { FaCalendarAlt, FaClock, FaUser, FaStar, FaMoneyBillWave, } from 'react-icons/fa';
+import { FaCalendarAlt, FaClock, FaUser, FaStar, FaMoneyBillWave } from 'react-icons/fa';
 import { MdOutlineClose } from 'react-icons/md';
+import Loading from '../../components/Loading/Loading';
+import SessionReviews from '../sessionReviews/sessionReviews';
+import SubmitReview from '../sessionReviews/SubmitReview';
 
 const SessionDetails = () => {
-    const { id } = useParams();
+    const { id: sessionId } = useParams();
     const axiosSecure = useAxiosSecure();
     const [session, setSession] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [reviewRefreshKey, setReviewRefreshKey] = useState(0); // key for forcing review re-fetch
+
+    // Function to re-fetch reviews
+    const fetchReviewsAgain = useCallback(() => {
+        setReviewRefreshKey(prev => prev + 1);
+    }, []);
 
     useEffect(() => {
-        axiosSecure.get(`/sessions/${id}`).then((res) => {
-            setSession(res.data);
-            setLoading(false);
-        });
-    }, [axiosSecure, id]);
+        window.scrollTo(0, 0);
+        axiosSecure.get(`/sessions/${sessionId}`)
+            .then((res) => {
+                setSession(res.data);
+                setLoading(false);
+            });
+    }, [axiosSecure, sessionId]);
 
-    if (loading) return <div className="text-center mt-10">Loading...</div>;
+    if (loading) return <Loading />;
     if (!session) return <div className="text-center mt-10 text-red-500">No session found.</div>;
 
     const isClosed = new Date(session.registrationEnd) < new Date();
@@ -31,18 +42,18 @@ const SessionDetails = () => {
                 <p className="text-lg text-gray-500 flex justify-center items-center gap-2 mt-2">
                     <FaUser /> Tutor: {session.tutorName}
                 </p>
-                <div className="flex justify-center items-center text-yellow-500 gap-1 mt-1">
+                {/* <div className="flex justify-center items-center text-yellow-500 gap-1 mt-1">
                     <FaStar />
-                    <span className="text-sm">Avg Rating: 4.8</span>
-                </div>
+                    <span className="text-sm">Avg Rating: {session.avgRating ?? 'N/A'}</span>
+                </div> */}
             </div>
 
-            {/* Glass Card */}
+            {/* Card */}
             <div className="max-w-4xl mx-auto bg-white/60 backdrop-blur-md shadow-xl rounded-3xl p-8 space-y-8 border border-white/30">
 
                 {/* Description */}
                 <section>
-                    <h2 className="text-xl font-semibold text-gray-800 mb-2">📚 Description</h2>
+                    <h2 className="text-xl font-semibold text-gray-800 mb-2">Description</h2>
                     <p className="text-gray-700 leading-relaxed">{session.description}</p>
                 </section>
 
@@ -77,12 +88,8 @@ const SessionDetails = () => {
                 {/* Book Now */}
                 <div className="text-center pt-4">
                     {isClosed ? (
-                        <button
-                            disabled
-                            className="px-6 py-3 bg-gray-400 text-white rounded-full flex items-center justify-center gap-2 mx-auto"
-                        >
-                            <MdOutlineClose className="text-lg" />
-                            Registration Closed
+                        <button disabled className="px-6 py-3 bg-gray-400 text-white rounded-full flex items-center justify-center gap-2 mx-auto">
+                            <MdOutlineClose className="text-lg" /> Registration Closed
                         </button>
                     ) : (
                         <button className="px-6 py-3 bg-primary text-white hover:bg-primary/90 font-semibold rounded-full">
@@ -93,24 +100,9 @@ const SessionDetails = () => {
             </div>
 
             {/* Reviews */}
-            <div className="max-w-4xl mx-auto mt-10">
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">💬 Student Reviews</h2>
-                <div className="space-y-4">
-                    <div className="bg-white/80 p-4 rounded-xl shadow">
-                        <p className="text-gray-800 font-medium">“One of the best sessions I’ve joined.”</p>
-                        <div className="text-yellow-500 flex items-center gap-1 mt-1 text-sm">
-                            <FaStar /> <FaStar /> <FaStar /> <FaStar /> <FaStar />
-                            <span className="text-gray-500 ml-2">— Alice</span>
-                        </div>
-                    </div>
-                    <div className="bg-white/80 p-4 rounded-xl shadow">
-                        <p className="text-gray-800 font-medium">“Highly recommended. Great tutor!”</p>
-                        <div className="text-yellow-500 flex items-center gap-1 mt-1 text-sm">
-                            <FaStar /> <FaStar /> <FaStar /> <FaStar /> <FaStar />
-                            <span className="text-gray-500 ml-2">— David</span>
-                        </div>
-                    </div>
-                </div>
+            <div className="max-w-4xl mx-auto mt-12">
+                <SessionReviews sessionId={sessionId} refreshKey={reviewRefreshKey} />
+                <SubmitReview sessionId={sessionId} onReviewSubmitted={fetchReviewsAgain} />
             </div>
         </div>
     );

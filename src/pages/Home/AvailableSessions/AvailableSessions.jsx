@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import AvailableSession from './AvailableSession';
+import AvailableSessionCard from './AvailableSessionCard';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import Loading from '../../../components/Loading/Loading'
 
@@ -52,7 +52,7 @@ const AvailableSessions = () => {
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {
                     sessions.map(session => (
-                        <AvailableSession key={session._id.$oid || session._id} session={session} />
+                        <AvailableSessionCard key={session._id.$oid || session._id} session={session} />
                     ))
                 }
             </div>

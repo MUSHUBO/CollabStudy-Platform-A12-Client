@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router';
 
-const AvailableSession = ({ session }) => {
-    const { title, description, registrationStart, registrationEnd, } = session;
+const AvailableSessionCard = ({ session }) => {
+    const { _id, title, description, registrationStart, registrationEnd, } = session;
 
     // --- Status Logic: Determine if it's Ongoing or Closed ---
     const now = new Date();
@@ -33,13 +34,13 @@ const AvailableSession = ({ session }) => {
                 </div>
 
                 <div className="card-actions justify-end mt-auto">
-                    <button className="btn btn-primary bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 border-none">
+                    <Link to={`/session/${_id}`} className="btn btn-primary bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 border-none">
                         Read More
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>
     );
 };
 
-export default AvailableSession;
+export default AvailableSessionCard;

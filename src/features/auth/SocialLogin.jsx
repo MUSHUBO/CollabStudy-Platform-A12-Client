@@ -17,7 +17,7 @@ const SocialLogin = () => {
                 Swal.fire({
                     icon: 'success',
                     title: 'Login Successful!',
-                    text: `Welcome back, ${result.user.displayName || 'User'} 🎉`,
+                    text: `Welcome back, ${result.user.displayName || 'User'}`,
                     showConfirmButton: false,
                     timer: 1500
                 });

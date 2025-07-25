@@ -32,7 +32,7 @@ const Register = () => {
                 Swal.fire({
                     icon: 'success',
                     title: 'Registration Successful!',
-                    text: 'Welcome to CollabStudy 🎉',
+                    text: 'Welcome to CollabStudy',
                     showConfirmButton: false,
                     timer: 1500
                 });
