@@ -4,7 +4,7 @@ import useAxiosSecure from '../../hooks/useAxiosSecure';
 import { FaCalendarAlt, FaClock, FaUser, FaStar, FaMoneyBillWave } from 'react-icons/fa';
 import { MdOutlineClose } from 'react-icons/md';
 import Loading from '../../components/Loading/Loading';
-import SessionReviews from '../sessionReviews/sessionReviews';
+import SessionReviews from '../sessionReviews/SessionReviews';
 import SubmitReview from '../sessionReviews/SubmitReview';
 
 const SessionDetails = () => {
@@ -12,9 +12,9 @@ const SessionDetails = () => {
     const axiosSecure = useAxiosSecure();
     const [session, setSession] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [reviewRefreshKey, setReviewRefreshKey] = useState(0); // key for forcing review re-fetch
+    const [reviewRefreshKey, setReviewRefreshKey] = useState(0);
 
-    // Function to re-fetch reviews
+    // Re-fetch reviews
     const fetchReviewsAgain = useCallback(() => {
         setReviewRefreshKey(prev => prev + 1);
     }, []);

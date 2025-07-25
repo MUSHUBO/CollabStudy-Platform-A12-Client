@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { FaStar } from 'react-icons/fa';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
 import useAuth from '../../hooks/useAuth';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const SubmitReview = ({ sessionId, onReviewSubmitted }) => {
     const { user } = useAuth();
@@ -25,14 +27,14 @@ const SubmitReview = ({ sessionId, onReviewSubmitted }) => {
         try {
             const res = await axiosSecure.post('/reviews', newReview);
             if (res.data.insertedId) {
-                alert('Review submitted!');
+                toast.success("You Review submitted!");
                 setRating(0);
                 setReviewText('');
                 onReviewSubmitted();
             }
         } catch (err) {
             console.error(err);
-            alert('Failed to submit review.');
+            toast.error("Failed to submit review.");
         }
     };
 
@@ -71,6 +73,7 @@ const SubmitReview = ({ sessionId, onReviewSubmitted }) => {
                     Submit Review
                 </button>
             </form>
+            <ToastContainer position="top-right" autoClose={2500} />
         </div>
     );
 };

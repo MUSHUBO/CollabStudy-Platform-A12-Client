@@ -11,6 +11,7 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import BookedSessions from "../features/dashboard/Student/BookedSessions";
 import StudySessions from "../features/sessions/StudySessions";
 import SessionDetails from "../features/sessions/SessionDetails";
+import AllTutors from "../pages/Tutors/Tutors";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -25,7 +26,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/tutors',
-                element: <div>tutors page</div>
+                Component: AllTutors
             },
             {
                 path: '/study-sessions',
