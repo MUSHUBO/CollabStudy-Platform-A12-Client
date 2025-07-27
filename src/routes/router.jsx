@@ -13,6 +13,7 @@ import StudySessions from "../pages/StudySessions/StudySessions";
 import SessionDetails from "../features/sessions/SessionDetails";
 import AllTutors from "../pages/Tutors/Tutors";
 import CreateNote from "../features/dashboard/Student/CreateNote/CreateNote";
+import ManageNotes from "../features/dashboard/Student/ManageNotes/ManageNotes";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -79,7 +80,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/manage-notes',
-                element: <div>manage notes is here</div>
+                Component: ManageNotes
             },
             {
                 path: '/dashboard/study-materials',
