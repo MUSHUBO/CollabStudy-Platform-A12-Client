@@ -8,7 +8,7 @@ import NotFound from "../pages/Error/NotFound";
 import PrivateRoute from "../provider/PrivateRoute";
 import CreateSession from "../features/sessions/CreateSession";
 import DashboardLayout from "../layouts/DashboardLayout";
-import BookedSessions from "../features/dashboard/Student/BookedSessions";
+import BookedSessions from "../features/dashboard/Student/BookedSessions/BookedSessions";
 import StudySessions from "../features/sessions/StudySessions";
 import SessionDetails from "../features/sessions/SessionDetails";
 import AllTutors from "../pages/Tutors/Tutors";

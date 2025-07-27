@@ -21,6 +21,7 @@ const DashboardLayout = () => {
                         <FaBars className="text-2xl" />
                     </label>
                 </div>
+                <h1 className="text-4xl font-bold text-gray-800 mb-8">Welcome to Your Dashboard!</h1>
 
                 {/* Nested route content */}
                 <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-full min-h-[93vh] flex flex-col items-center justify-center">
