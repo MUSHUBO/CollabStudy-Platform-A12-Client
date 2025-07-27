@@ -9,9 +9,10 @@ import PrivateRoute from "../provider/PrivateRoute";
 import CreateSession from "../features/sessions/CreateSession";
 import DashboardLayout from "../layouts/DashboardLayout";
 import BookedSessions from "../features/dashboard/Student/BookedSessions/BookedSessions";
-import StudySessions from "../features/sessions/StudySessions";
+import StudySessions from "../pages/StudySessions/StudySessions";
 import SessionDetails from "../features/sessions/SessionDetails";
 import AllTutors from "../pages/Tutors/Tutors";
+import CreateNote from "../features/dashboard/Student/CreateNote/CreateNote";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -74,7 +75,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/create-note',
-                element: <div>create note is here</div>
+                Component: CreateNote
             },
             {
                 path: '/dashboard/manage-notes',
