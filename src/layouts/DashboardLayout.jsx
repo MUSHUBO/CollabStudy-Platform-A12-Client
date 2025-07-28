@@ -92,7 +92,15 @@ const DashboardLayout = () => {
                         </Link>
                     </li>
 
-                    {/* other */}
+                    {/* Tutor */}
+                    <li>
+                        <Link to="/dashboard/created-all-sessions" className="text-lg py-3">
+                            <FaPlusSquare className="text-xl" />
+                            Created All Sessions
+                        </Link>
+                    </li>
+
+                    {/* Admin */}
                     <li>
                         <Link to="/dashboard/all-sessions" className="text-lg py-3">
                             <FaBookOpen className="text-xl" />

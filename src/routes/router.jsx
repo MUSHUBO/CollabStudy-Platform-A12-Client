@@ -16,6 +16,7 @@ import CreateNote from "../features/dashboard/Student/CreateNote/CreateNote";
 import ManageNotes from "../features/dashboard/Student/ManageNotes/ManageNotes";
 import AllStudySessions from "../features/dashboard/Admin/AllStudySessions/AllStudySessions";
 import AllUsers from "../features/dashboard/Admin/AllUsers/AllUsers";
+import CreatedAllSessions from "../features/dashboard/Tutor/AllStudySessions/CreatedAllSessions";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
                 <DashboardLayout />
             </PrivateRoute>,
         children: [
+            // Student
             {
                 path: '/dashboard/booked-sessions',
                 Component: BookedSessions
@@ -88,6 +90,12 @@ export const router = createBrowserRouter([
                 path: '/dashboard/study-materials',
                 element: <div>study materials is here</div>
             },
+            // Tutor
+            {
+                path: '/dashboard/created-all-sessions',
+                Component: CreatedAllSessions
+            },
+            // Admin
             {
                 path: '/dashboard/all-sessions',
                 Component: AllStudySessions

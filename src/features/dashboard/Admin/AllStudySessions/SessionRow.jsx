@@ -16,7 +16,7 @@ const SessionRow = ({ session, type, setSelectedSession, setModalOpen, refetch }
     });
 
     if (confirm.isConfirmed) {
-      await axiosSecure.delete(`/reject-session/${session._id}`);
+      await axiosSecure.patch(`/reject-session/${session._id}`);
       refetch();
       Swal.fire('Rejected!', 'Session has been rejected.', 'success');
     }
