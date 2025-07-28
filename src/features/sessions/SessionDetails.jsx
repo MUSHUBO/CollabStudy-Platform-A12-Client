@@ -140,7 +140,7 @@ const SessionDetails = () => {
                 {/* Book Now */}
                 <div className="text-center pt-4">
                     <button onClick={handleBookNow} disabled={isButtonDisabled}
-                        className={`+px-6 py-3 rounded-full flex items-center justify-center gap-2 mx-auto transition-all duration-200 ${isButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary/90 font-semibold'
+                        className={`px-6 py-3 rounded-full flex items-center justify-center gap-2 mx-auto transition-all duration-200 ${isButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary/90 font-semibold'
                             }`}
                     >
                         {isClosed ? <MdOutlineClose className="text-lg" /> : null}

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import useAuth from '../../hooks/useAuth';
+import useAuth from '../../../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import { CalendarDays, Clock, BadgeCheck } from 'lucide-react';
-import useAxiosSecure from '../../hooks/useAxiosSecure';
+import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 
 const CreateSession = () => {
     const { user } = useAuth();

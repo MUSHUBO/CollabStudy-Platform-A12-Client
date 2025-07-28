@@ -6,7 +6,7 @@ import Login from "../features/auth/Login";
 import Register from "../features/auth/Register";
 import NotFound from "../pages/Error/NotFound";
 import PrivateRoute from "../provider/PrivateRoute";
-import CreateSession from "../features/sessions/CreateSession";
+import CreateSession from "../features/dashboard/Tutor/CreateSession/CreateSession";
 import DashboardLayout from "../layouts/DashboardLayout";
 import BookedSessions from "../features/dashboard/Student/BookedSessions/BookedSessions";
 import StudySessions from "../pages/StudySessions/StudySessions";
@@ -14,6 +14,7 @@ import SessionDetails from "../features/sessions/SessionDetails";
 import AllTutors from "../pages/Tutors/Tutors";
 import CreateNote from "../features/dashboard/Student/CreateNote/CreateNote";
 import ManageNotes from "../features/dashboard/Student/ManageNotes/ManageNotes";
+import AllStudySessions from "../features/dashboard/Admin/AllStudySessions/AllStudySessions";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -85,6 +86,10 @@ export const router = createBrowserRouter([
             {
                 path: '/dashboard/study-materials',
                 element: <div>study materials is here</div>
+            },
+            {
+                path: '/dashboard/all-sessions',
+                Component: AllStudySessions
             },
         ]
     },

@@ -92,6 +92,14 @@ const DashboardLayout = () => {
                         </Link>
                     </li>
 
+                    {/* other */}
+                    <li>
+                        <Link to="/dashboard/all-sessions" className="text-lg py-3">
+                            <FaFileAlt className="text-xl" />
+                            All the sessions admin
+                        </Link>
+                    </li>
+
                     {/* Spacer to push Logout to the bottom */}
                     <div className="flex-grow"></div>
 
