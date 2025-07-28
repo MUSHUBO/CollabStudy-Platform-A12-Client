@@ -3,17 +3,31 @@ import { FcGoogle } from 'react-icons/fc';
 import useAuth from '../../hooks/useAuth';
 import { useLocation, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import useAxios from '../../hooks/useAxios';
 
 const SocialLogin = () => {
     const { signInWithGoogle } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+    const axiosInstance = useAxios();
 
     const from = location.state || '/';
 
     const handleGoogleSignIn = () => {
         signInWithGoogle()
-            .then(result => {
+            .then(async (result) => {
+                const user = result.user;
+
+                const userInfo = {
+                    email: user.email,
+                    role: 'user',
+                    created_at: new Date().toISOString(),
+                    last_log_in: new Date().toISOString(),
+                };
+
+                const res = await axiosInstance.post('/users', userInfo);
+                console.log('user update info', res.data);
+
                 Swal.fire({
                     icon: 'success',
                     title: 'Login Successful!',

@@ -7,10 +7,12 @@ import useAuth from '../../hooks/useAuth';
 import SocialLogin from './SocialLogin';
 import { updateProfile } from 'firebase/auth';
 import Swal from 'sweetalert2';
+import useAxios from '../../hooks/useAxios';
 
 const Register = () => {
     const { createUser } = useAuth();
     const navigate = useNavigate();
+    const axiosInstance = useAxios();
 
     const {
         register,
@@ -20,8 +22,18 @@ const Register = () => {
 
     const onSubmit = (data) => {
         createUser(data.email, data.password)
-            .then((res) => {
+            .then( async (res) => {
                 const user = res.user;
+
+                const userInfo = {
+                    email: data.email,
+                    role: 'user',
+                    created_at: new Date().toISOString(),
+                    last_log_in: new Date().toISOString(),
+                };
+
+                const userRes = await axiosInstance.post('/users', userInfo);
+                console.log(userRes.data);
 
                 return updateProfile(user, {
                     displayName: data.name,
@@ -123,22 +135,6 @@ const Register = () => {
                         {errors.password && (
                             <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
                         )}
-                    </div>
-
-                    {/* Role (default student) */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                            <FaUserGraduate className="inline mr-2" /> Role
-                        </label>
-                        <select
-                            {...register('role')}
-                            className="select select-bordered w-full"
-                            defaultValue="student"
-                        >
-                            <option value="student">Student</option>
-                            <option value="tutor">Tutor</option>
-                            <option value="admin">Administrator</option>
-                        </select>
                     </div>
 
                     {/* Submit Button */}

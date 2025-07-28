@@ -24,7 +24,6 @@ const ManageNotes = () => {
     const res = await axiosSecure.delete(`/notes/${id}`);
     if (res.data.deletedCount > 0) {
       Swal.fire('Deleted!', 'Your note has been deleted.', 'success');
-      
       refetch();
     }
   };
@@ -59,13 +58,21 @@ const ManageNotes = () => {
                 setUpdatedTitle(note.title);
                 setUpdatedDescription(note.description);
               }}
-              className="text-blue-600 hover:text-blue-800"><FaEdit /></button>
+                className="text-blue-600 hover:text-blue-800"><FaEdit /></button>
 
               <button onClick={() => handleDelete(note._id)} className="text-red-600 hover:text-red-800"><FaTrash /></button>
             </div>
           </div>
         ))}
+
       </div>
+      
+      {
+        notes.length === 0 && <>
+          <p className="text-center mt-40 text-gray-500 text-lg">You haven't create any sessions yet.</p>
+
+        </>
+      }
 
       {/* Update Modal */}
       {editingNote && (

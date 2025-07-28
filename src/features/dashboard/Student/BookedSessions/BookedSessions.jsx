@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import BookedSessionsCard from './BookedSessionsCard';
 import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 import useAuth from '../../../../hooks/useAuth';
+import Loading from '../../../../components/Loading/Loading';
 
 const BookedSessions = () => {
   const { user } = useAuth();
@@ -16,7 +17,7 @@ const BookedSessions = () => {
     },
   });
 
-  if (isLoading) return <div className="text-center py-10 text-lg">Loading your sessions...</div>;
+  if (isLoading) return <Loading />;
 
   return (
     <div className="px-4 py-10 max-w-6xl mx-auto">

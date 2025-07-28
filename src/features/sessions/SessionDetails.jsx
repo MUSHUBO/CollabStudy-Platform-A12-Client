@@ -34,12 +34,7 @@ const SessionDetails = () => {
     });
 
     if (isLoading || authLoading) return <Loading />;
-    if (isError)
-        return (
-            <div className="text-center mt-10 text-red-500">
-                Error loading session: {error.message}
-            </div>
-        );
+    if (isError) return (<div className="text-center mt-10 text-red-500"> Error loading session: {error.message} </div>);
 
     const isClosed = new Date(session.registrationEnd) < new Date();
 
@@ -145,9 +140,8 @@ const SessionDetails = () => {
                 {/* Book Now */}
                 <div className="text-center pt-4">
                     <button onClick={handleBookNow} disabled={isButtonDisabled}
-                        className={`px-6 py-3 rounded-full flex items-center justify-center gap-2 mx-auto transition-all duration-200 ${
-                            isButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary/90 font-semibold'
-                        }`}
+                        className={`+px-6 py-3 rounded-full flex items-center justify-center gap-2 mx-auto transition-all duration-200 ${isButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary/90 font-semibold'
+                            }`}
                     >
                         {isClosed ? <MdOutlineClose className="text-lg" /> : null}
                         {buttonLabel()}
