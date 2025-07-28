@@ -15,6 +15,7 @@ import AllTutors from "../pages/Tutors/Tutors";
 import CreateNote from "../features/dashboard/Student/CreateNote/CreateNote";
 import ManageNotes from "../features/dashboard/Student/ManageNotes/ManageNotes";
 import AllStudySessions from "../features/dashboard/Admin/AllStudySessions/AllStudySessions";
+import AllUsers from "../features/dashboard/Admin/AllUsers/AllUsers";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -90,6 +91,10 @@ export const router = createBrowserRouter([
             {
                 path: '/dashboard/all-sessions',
                 Component: AllStudySessions
+            },
+            {
+                path: '/dashboard/all-users',
+                Component: AllUsers
             },
         ]
     },

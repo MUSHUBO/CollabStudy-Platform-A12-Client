@@ -26,7 +26,9 @@ const Register = () => {
                 const user = res.user;
 
                 const userInfo = {
+                    name: data.name,
                     email: data.email,
+                    photo: data.photo,
                     role: 'user',
                     created_at: new Date().toISOString(),
                     last_log_in: new Date().toISOString(),

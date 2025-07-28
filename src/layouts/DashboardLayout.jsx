@@ -95,8 +95,14 @@ const DashboardLayout = () => {
                     {/* other */}
                     <li>
                         <Link to="/dashboard/all-sessions" className="text-lg py-3">
-                            <FaFileAlt className="text-xl" />
-                            All the sessions admin
+                            <FaBookOpen className="text-xl" />
+                            All Sessions Admin
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/dashboard/all-users" className="text-lg py-3">
+                            <FaBookOpen className="text-xl" />
+                            All Users Admin
                         </Link>
                     </li>
 
@@ -104,7 +110,7 @@ const DashboardLayout = () => {
                     <div className="flex-grow"></div>
 
                     {/* LogOut Button */}
-                    <li className="mt-auto">
+                    <li className="mt-auto pt-6">
                         <button onClick={logOut} className="btn btn-error btn-outline w-full text-lg py-3">
                             <FaSignOutAlt className="text-xl" />
                             Logout

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 
-const ApproveModal = ({ session, setModalOpen, refetch }) => {
+const ApproveModal = ({ session, closeModal, refetch }) => {
   const axiosSecure = useAxiosSecure();
   const [isPaid, setIsPaid] = useState(false);
   const [amount, setAmount] = useState(0);
@@ -11,12 +11,12 @@ const ApproveModal = ({ session, setModalOpen, refetch }) => {
     const updateData = {
       status: 'approved',
       isPaid,
-      price: isPaid ? Number(amount) : 0
+      regFee: isPaid ? Number(amount) : 0
     };
 
     await axiosSecure.patch(`/approve-session/${session._id}`, updateData);
     Swal.fire('Approved!', 'Session has been approved.', 'success');
-    setModalOpen(false);
+    closeModal();
     refetch();
   };
 
@@ -45,14 +45,13 @@ const ApproveModal = ({ session, setModalOpen, refetch }) => {
         )}
 
         <div className="flex justify-end gap-3">
-          <button
-            onClick={() => setModalOpen(false)}
+          <button onClick={closeModal}
             className="px-4 py-2 border rounded hover:bg-gray-100"
           >
             Cancel
           </button>
-          <button
-            onClick={handleApprove}
+
+          <button onClick={handleApprove}
             className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
           >
             Approve

@@ -17,9 +17,12 @@ const SocialLogin = () => {
         signInWithGoogle()
             .then(async (result) => {
                 const user = result.user;
+                console.log(user);
 
                 const userInfo = {
+                    name: user.displayName,
                     email: user.email,
+                    photo: user.photoURL,
                     role: 'user',
                     created_at: new Date().toISOString(),
                     last_log_in: new Date().toISOString(),
