@@ -133,6 +133,12 @@ const DashboardLayout = () => {
                             All Users Admin
                         </Link>
                     </li>
+                    <li>
+                        <Link to="/dashboard/all-materials" className="text-lg py-3">
+                            <FaBookOpen className="text-xl" />
+                            All Materials Admin
+                        </Link>
+                    </li>
 
                     {/* Spacer to push Logout to the bottom */}
                     <div className="flex-grow"></div>
