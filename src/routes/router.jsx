@@ -21,6 +21,8 @@ import UploadMaterials from "../features/dashboard/Tutor/UploadMaterials/UploadM
 import UploadAllMaterials from "../features/dashboard/Tutor/UploadAllMaterials/UploadAllMaterials";
 import AllMaterials from "../features/dashboard/Admin/AllMaterials/AllMaterials";
 import AllStudyMaterials from "../features/dashboard/Student/AllStudyMaterials/AllStudyMaterials";
+import Forbidden from "../pages/Forbidden/Forbidden";
+import AdminRoute from "../provider/AdminRoute";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -46,11 +48,8 @@ export const router = createBrowserRouter([
                 Component: SessionDetails
             },
             {
-                path: '/create-session',
-                element:
-                    <PrivateRoute>
-                        <CreateSession />
-                    </PrivateRoute>
+                path: '/forbidden',
+                Component: Forbidden
             },
         ]
     },
@@ -114,15 +113,21 @@ export const router = createBrowserRouter([
             // Admin
             {
                 path: '/dashboard/all-sessions',
-                Component: AllStudySessions
+                element: <AdminRoute>
+                    <AllStudySessions></AllStudySessions>
+                </AdminRoute>
             },
             {
                 path: '/dashboard/all-users',
-                Component: AllUsers
+                element: <AdminRoute>
+                    <AllUsers></AllUsers>
+                </AdminRoute>
             },
             {
                 path: '/dashboard/all-materials',
-                Component: AllMaterials
+                element: <AdminRoute>
+                    <AllMaterials></AllMaterials>
+                </AdminRoute>
             },
         ]
     },
