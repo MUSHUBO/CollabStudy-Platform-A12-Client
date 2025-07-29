@@ -23,9 +23,6 @@ const Navbar = () => {
         <NavLink to="/study-sessions" className={({ isActive }) => isActive ? "link active" : "link"}>
             Study Sessions
         </NavLink>
-        <NavLink to="/create-session" className={({ isActive }) => isActive ? "link active" : "link"}>
-            Create Session
-        </NavLink>
     </>
 
     return (
