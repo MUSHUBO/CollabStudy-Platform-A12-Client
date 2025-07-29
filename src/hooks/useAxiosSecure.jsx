@@ -5,7 +5,7 @@ import { getIdToken } from 'firebase/auth';
 
 
 const axiosSecure = axios.create({
-    baseURL: `http://localhost:3000`
+    baseURL: `https://collab-study-platform-a12-server.vercel.app`
 });
 
 const useAxiosSecure = () => {

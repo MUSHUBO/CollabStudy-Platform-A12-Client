@@ -40,12 +40,12 @@ const CreateNote = () => {
     };
 
     return (
-        <div className="w-5xl mx-auto px-6 py-14">
-            <h2 className="text-4xl font-bold text-center mb-10 text-gray-800">Create a Study Note</h2>
+        <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-10 text-gray-800">Create a Study Note</h2>
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="bg-white p-10 shadow-lg rounded-3xl space-y-6 border border-gray-100"
+                className="bg-white p-6 sm:p-10 shadow-lg rounded-3xl space-y-6 border border-gray-100"
             >
                 {/* Email */}
                 <div>
@@ -86,13 +86,14 @@ const CreateNote = () => {
                 <div className="text-center pt-4">
                     <button
                         type="submit"
-                        className="bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition"
+                        className="bg-primary text-white px-6 sm:px-8 py-3 rounded-full font-semibold hover:bg-primary/90 transition"
                     >
                         Save Note
                     </button>
                 </div>
             </form>
         </div>
+
     );
 };
 

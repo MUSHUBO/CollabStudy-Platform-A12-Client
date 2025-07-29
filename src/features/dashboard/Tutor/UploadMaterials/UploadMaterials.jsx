@@ -38,7 +38,7 @@ const UploadMaterials = () => {
         const imageUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`;
         try {
             const res = await axios.post(imageUploadUrl, formData);
-            console.log(res.data);
+            // console.log(res.data);
             const url = res.data?.data?.url;
             if (url) {
                 setImageUrl(url);

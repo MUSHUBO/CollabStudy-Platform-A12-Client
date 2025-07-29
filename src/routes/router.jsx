@@ -45,7 +45,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/session/:id',
-                Component: SessionDetails
+                element: <PrivateRoute>
+                    <SessionDetails></SessionDetails>
+                </PrivateRoute>
             },
             {
                 path: '/forbidden',
