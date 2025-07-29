@@ -20,7 +20,7 @@ const UploadMaterials = () => {
     } = useForm();
 
     useEffect(() => {
-        axiosSecure.get(`/sessions/approved?tutorEmail=${user?.email}`)
+        axiosSecure.get(`/sessions/tutor/approved/${user?.email}`)
             .then((res) => {
                 setSessions(res.data);
             });

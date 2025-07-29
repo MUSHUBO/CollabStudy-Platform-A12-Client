@@ -18,6 +18,7 @@ import AllStudySessions from "../features/dashboard/Admin/AllStudySessions/AllSt
 import AllUsers from "../features/dashboard/Admin/AllUsers/AllUsers";
 import CreatedAllSessions from "../features/dashboard/Tutor/AllStudySessions/CreatedAllSessions";
 import UploadMaterials from "../features/dashboard/Tutor/UploadMaterials/UploadMaterials";
+import UploadAllMaterials from "../features/dashboard/Tutor/UploadAllMaterials/UploadAllMaterials";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -93,12 +94,20 @@ export const router = createBrowserRouter([
             },
             // Tutor
             {
+                path: '/dashboard/create-session',
+                Component: CreateSession
+            },
+            {
                 path: '/dashboard/created-all-sessions',
                 Component: CreatedAllSessions
             },
             {
                 path: '/dashboard/upload-materials',
                 Component: UploadMaterials
+            },
+            {
+                path: '/dashboard/upload-all-materials',
+                Component: UploadAllMaterials
             },
             // Admin
             {

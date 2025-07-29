@@ -91,21 +91,35 @@ const DashboardLayout = () => {
                             View Study Materials
                         </Link>
                     </li>
-
+                    
+                    <div className='divider'></div>
                     {/* Tutor */}
+                    <li>
+                        <Link to="/dashboard/create-session" className="text-lg py-3">
+                            <FaPlusSquare className="text-xl" />
+                            Create Session Tutor
+                        </Link>
+                    </li>
                     <li>
                         <Link to="/dashboard/created-all-sessions" className="text-lg py-3">
                             <FaPlusSquare className="text-xl" />
-                            Created All Sessions
+                            Created All Sessions Tutor
                         </Link>
                     </li>
                     <li>
                         <Link to="/dashboard/upload-materials" className="text-lg py-3">
                             <FaPlusSquare className="text-xl" />
-                            Upload Materials
+                            Upload Materials Tutor
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/dashboard/upload-all-materials" className="text-lg py-3">
+                            <FaPlusSquare className="text-xl" />
+                            Upload All Materials Tutor
                         </Link>
                     </li>
 
+                    <div className='divider'></div>
                     {/* Admin */}
                     <li>
                         <Link to="/dashboard/all-sessions" className="text-lg py-3">
