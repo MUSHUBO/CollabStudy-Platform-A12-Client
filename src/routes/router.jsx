@@ -20,6 +20,7 @@ import CreatedAllSessions from "../features/dashboard/Tutor/AllStudySessions/Cre
 import UploadMaterials from "../features/dashboard/Tutor/UploadMaterials/UploadMaterials";
 import UploadAllMaterials from "../features/dashboard/Tutor/UploadAllMaterials/UploadAllMaterials";
 import AllMaterials from "../features/dashboard/Admin/AllMaterials/AllMaterials";
+import AllStudyMaterials from "../features/dashboard/Student/AllStudyMaterials/AllStudyMaterials";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -91,7 +92,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/study-materials',
-                element: <div>study materials is here</div>
+                Component: AllStudyMaterials
             },
             // Tutor
             {
