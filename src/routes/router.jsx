@@ -17,6 +17,7 @@ import ManageNotes from "../features/dashboard/Student/ManageNotes/ManageNotes";
 import AllStudySessions from "../features/dashboard/Admin/AllStudySessions/AllStudySessions";
 import AllUsers from "../features/dashboard/Admin/AllUsers/AllUsers";
 import CreatedAllSessions from "../features/dashboard/Tutor/AllStudySessions/CreatedAllSessions";
+import UploadMaterials from "../features/dashboard/Tutor/UploadMaterials/UploadMaterials";
 
 export const router = createBrowserRouter([
     // Main Layout Section:
@@ -94,6 +95,10 @@ export const router = createBrowserRouter([
             {
                 path: '/dashboard/created-all-sessions',
                 Component: CreatedAllSessions
+            },
+            {
+                path: '/dashboard/upload-materials',
+                Component: UploadMaterials
             },
             // Admin
             {

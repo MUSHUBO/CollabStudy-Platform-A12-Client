@@ -99,6 +99,12 @@ const DashboardLayout = () => {
                             Created All Sessions
                         </Link>
                     </li>
+                    <li>
+                        <Link to="/dashboard/upload-materials" className="text-lg py-3">
+                            <FaPlusSquare className="text-xl" />
+                            Upload Materials
+                        </Link>
+                    </li>
 
                     {/* Admin */}
                     <li>
