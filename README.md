@@ -77,3 +77,32 @@ CollabStudy is a full-stack collaborative educational platform designed to conne
 ```
 ---
 
+## ⚙️ How to Run Locally
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/MUSHUBO/CollabStudy-Platform-A12-Client.git
+   cd CollabStudy-Platform-A12-Client
+
+2. **Setup Backend:**
+   - cd backend
+   - npm install
+
+   *Create a .env file in the backend directory with your environment variables (MongoDB URI, JWT secret, Firebase config):*
+   - MONGODB_URI=your_mongodb_connection_string
+   - JWT_SECRET=your_jwt_secret_key
+
+   *Start the backend server:*
+   - npm run dev
+
+3. Setup Frontend:
+   - cd ../frontend
+   - npm install
+
+   Configure Firebase settings in your React app (e.g., in firebase.config.js).
+   Start the React development server:
+   - npm start
+
+4. Access the app:
+   - Open your browser and visit http://localhost:3000 to explore the platform.

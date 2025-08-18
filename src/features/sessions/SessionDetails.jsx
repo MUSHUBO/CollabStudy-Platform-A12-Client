@@ -7,8 +7,8 @@ import Swal from 'sweetalert2';
 import { FaCalendarAlt, FaClock, FaUser, FaStar, FaMoneyBillWave } from 'react-icons/fa';
 import { MdOutlineClose } from 'react-icons/md';
 import Loading from '../../components/Loading/Loading';
-import SessionReviews from '../sessionReviews/SessionReviews';
-import SubmitReview from '../sessionReviews/SubmitReview';
+import SessionReviews from '../SessionReviews/SessionReviews';
+import SubmitReview from '../SessionReviews/SubmitReview';
 
 const SessionDetails = () => {
     const { id: sessionId } = useParams();
